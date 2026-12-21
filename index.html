@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827"><title>NOVA AI ARCHITECT</title>
+<style>
+:root{color-scheme:dark;font-family:Arial,sans-serif;background:#0b1220;color:#eef3ff}
+*{box-sizing:border-box}body{margin:0;padding:22px;background:linear-gradient(145deg,#101827,#172b3b);min-height:100vh}
+main{max-width:720px;margin:auto}.brand{color:#65d6c4;letter-spacing:3px;font-size:12px;font-weight:bold}
+h1{font-size:30px;margin:10px 0}p{color:#b7c5d8;line-height:1.5}
+.card{background:#182538;border:1px solid #30435a;border-radius:16px;padding:18px;margin-top:18px}
+label{display:block;font-size:13px;color:#b7c5d8;margin:14px 0 7px}
+input,select,textarea{width:100%;padding:13px;border-radius:9px;border:1px solid #40536b;background:#0e1928;color:white;font-size:15px}
+textarea{min-height:110px;resize:vertical}button{width:100%;padding:14px;margin-top:14px;border:0;border-radius:9px;background:#39bca9;color:#071923;font-weight:bold;font-size:15px}
+button.secondary{background:#29445a;color:#eaf5ff}#result{white-space:pre-wrap;overflow-wrap:anywhere;color:#d8f8ef}
+.small{font-size:12px;color:#93a7bd}
+</style></head>
+<body><main><div class="brand">NOVA / DESIGN STUDIO</div><h1>NOVA AI ARCHITECT</h1>
+<p>Create an architectural brief and connect your NOVA API when it is deployed.</p>
+<section class="card">
+<label for="api">Backend API URL (optional, HTTPS recommended)</label><input id="api" type="url" placeholder="https://your-api.example.com">
+<button class="secondary" id="check">Check API connection</button>
+<label for="type">Building type</label><select id="type"><option>Modern Villa</option><option>Luxury House</option><option>Apartment</option><option>Office</option><option>Commercial Building</option></select>
+<label for="floors">Number of floors</label><select id="floors"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5+</option></select>
+<label for="prompt">Design requirements</label><textarea id="prompt" minlength="5" placeholder="Describe the building, rooms, style, materials and site..."></textarea>
+<button id="brief">Create design brief</button><div id="result" aria-live="polite"></div>
+<p class="small">Image and 3D generation need a deployed backend and configured provider credentials. Do not put API secrets in this app.</p>
+</section></main>
+<script>
+const $=id=>document.getElementById(id);const base=()=>$('api').value.trim().replace(/\/$/,'');
+$('check').onclick=async()=>{if(!base()){$('result').textContent='Enter your deployed backend URL first.';return;}
+try{const r=await fetch(base()+'/health');$('result').textContent='API response: '+JSON.stringify(await r.json());}
+catch(e){$('result').textContent='Could not reach API. Check HTTPS URL and server CORS settings.';}};
+$('brief').onclick=async()=>{const prompt=$('prompt').value.trim();if(prompt.length<5){$('result').textContent='Enter at least 5 characters describing your design.';return;}
+const data={prompt,building_type:$('type').value,floors:$('floors').value,workspace:'NOVA AI ARCHITECT'};
+if(!base()){$('result').textContent='Brief created locally:\n'+JSON.stringify(data,null,2)+'\nAdd a deployed API URL to save it on the server.';return;}
+try{const r=await fetch(base()+'/design-brief',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});const d=await r.json();$('result').textContent=r.ok?JSON.stringify(d,null,2):'API error: '+JSON.stringify(d);}
+catch(e){$('result').textContent='Request failed. Check API URL, HTTPS and server status.';}};
+</script></body></html>
