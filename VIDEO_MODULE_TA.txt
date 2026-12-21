@@ -1,0 +1,16 @@
+NOVA VIDEO MODULE - JOB API SCAFFOLD
+
+Added endpoints:
+- POST /video/jobs
+- GET /video/jobs/{job_id}
+
+IMPORTANT:
+இந்த module இப்போது video job API structure மட்டுமே.
+உண்மையான video provider இணைக்கப்படவில்லை; எந்த video-வும் உருவாக்கப்படாது.
+ஒரு provider-ஐத் தேர்வு செய்து அதன் official API documentation, account access,
+pricing, job polling, output storage ஆகியவற்றைச் சரிபார்த்த பிறகே adapter எழுத வேண்டும்.
+Paid video generation-க்கு கட்டணம் இருக்கலாம். Account/billing அமைப்பை parent/guardian
+அல்லது authorized adult கவனிக்க வேண்டும்.
+
+Android UI-ல் PREPARE BUILDING VIDEO button சேர்க்கப்பட்டுள்ளது.
+Provider configure செய்யாதபோது தெளிவான status message காட்டும்.
