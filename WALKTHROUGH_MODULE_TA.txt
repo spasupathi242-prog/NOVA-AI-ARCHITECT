@@ -1,0 +1,20 @@
+NOVA VIRTUAL WALKTHROUGH MODULE
+
+சேர்க்கப்பட்டவை:
+- Android app UI-ல் START 3D VIRTUAL WALKTHROUGH button.
+- Backend /generate-3d-model endpoint-இல் இருந்து GLB model பெறும்.
+- Three.js WebGL viewer மூலம் 3D scene render செய்கிறது.
+- Touch arrows மற்றும் W/A/S/D keyboard movement.
+- View-ஐ drag செய்து சுற்றிப் பார்க்கலாம்.
+
+தேவைகள்:
+- Backend HTTPS-ல் deploy செய்யப்பட்டிருக்க வேண்டும்.
+- Mobile-ல் internet connection வேண்டும் (Three.js module CDN-ல் இருந்து load ஆகிறது).
+- Android WebView/WebGL support தேவை.
+
+வரம்புகள்:
+- தற்போதைய GLB model ஒரு எளிய parametric massing concept.
+- உண்மையான room interiors, doors, stairs, collision detection, navigation mesh,
+  photorealistic lighting, AI-generated detailed geometry ஆகியவை இன்னும் இல்லை.
+- இது construction-ready architectural model அல்ல.
+- Video provider-மும் இன்னும் இணைக்கப்படவில்லை.

@@ -1,0 +1,12 @@
+NOVA LOCAL PROJECT SAVE / EXPORT
+
+புதிய வசதிகள்:
+- SAVE PROJECT ON THIS DEVICE: Prompt, building type, floors, workspace ஆகியவை app/browser local storage-ல் சேமிக்கப்படும்.
+- SAVED PROJECTS ON THIS DEVICE: சேமித்த திட்டங்களைப் பார்க்கவும் மீண்டும் load செய்யவும் முடியும்.
+- EXPORT PROJECT JSON: திட்ட விவரங்களை JSON file-ஆக export செய்யலாம்.
+- AI image உருவான பிறகு Download generated image link தோன்றும்.
+
+கவனிக்க:
+- Local save இந்த device/app WebView storage-ல் மட்டுமே இருக்கும்; cloud sync இல்லை.
+- App data clear/uninstall செய்தால் local saved projects அழியலாம்.
+- JSON export-ல் prompt மற்றும் design settings மட்டுமே; GLB/image asset சேர்க்கப்படாது.

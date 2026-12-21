@@ -1,0 +1,44 @@
+NOVA AI ARCHITECT — APK BUILD GUIDE (தமிழ்)
+
+இந்த ZIP-ல்:
+- ஒரே Android app source project
+- Version 1 image generation UI + backend integration
+- Version 2 basic editable GLB concept model
+- Version 3 video job interface (provider இணைக்கப்படவில்லை)
+- Version 4 Three.js walkthrough viewer (GLB concept model-ஐ load செய்யும்)
+- GitHub Actions cloud APK build workflow
+
+முக்கிய நிலை:
+இந்த சூழலில் Android SDK / Gradle நிறுவப்படாததால் APK-ஐ இங்கே compile செய்து சோதிக்க முடியவில்லை.
+அதனால் இந்த ZIP-ஐ APK என்று கருத வேண்டாம். இது APK உருவாக்கும் source project.
+
+APK உருவாக்கும் வழி (GitHub Actions):
+1. ZIP-ஐ extract செய்யவும்.
+2. GitHub-ல் புதிய repository உருவாக்கவும்.
+3. Extract செய்த project-இன் உள்ளடக்கங்களை repository-க்கு upload செய்யவும்.
+4. GitHub repository-ல் Actions tab திறக்கவும்.
+5. "Build NOVA Android APK" workflow தேர்ந்தெடுத்து Run workflow அழுத்தவும்.
+6. Workflow Android SDK platform 35 மற்றும் build-tools 35.0.0 நிறுவி debug APK build செய்யும். Build வெற்றியடைந்தால் workflow run-இன் Artifacts பகுதியில்
+   NOVA-AI-ARCHITECT-debug-apk என்பதை download செய்யலாம்.
+7. Download செய்த APK-ஐ Android device-ல் install செய்யலாம். Debug APK என்பதால்
+   வெளியீட்டுக்கான signed release APK அல்ல.
+
+Android Studio வழி:
+1. Android Studio-ல் இந்த project folder-ஐ Open செய்யவும்.
+2. Gradle sync முடியும் வரை காத்திருக்கவும்.
+3. Build > Build Bundle(s) / APK(s) > Build APK(s) தேர்வு செய்யவும்.
+4. APK app/build/outputs/apk/debug/app-debug.apk இடத்தில் கிடைக்கும்.
+
+செயல்பாட்டு வரம்புகள்:
+- Backend தனியாக Python/FastAPI server-ஆக deploy செய்யப்பட வேண்டும்.
+- App-இல் backend HTTPS URL கொடுக்க வேண்டும்.
+- AI image generation-க்கு server-side provider key, valid model access மற்றும் billing தேவை.
+  API key-ஐ Android app-க்குள் ஒருபோதும் சேர்க்க வேண்டாம். Paid account/billing-ஐ
+  parent/guardian அல்லது அனுமதிக்கப்பட்ட பெரியவர் நிர்வகிக்க வேண்டும்.
+- தற்போதைய 3D model ஒரு எளிய conceptual massing model மட்டுமே; detailed interior,
+  room-by-room navigation அல்லது construction-ready drawing கிடையாது.
+- Video generation provider இன்னும் இணைக்கப்படவில்லை.
+- Walkthrough-க்கு internet மற்றும் WebView WebGL ஆதரவு தேவை; Three.js CDN பயன்படுத்தப்படுகிறது.
+
+Build workflow-ல் APK உருவாகும் என்பது cloud build வெற்றி பெற்ற பிறகே உறுதி செய்யப்படும்.
+\nகூடுதல் திருத்தம்: Backend-ல் WebView API request-களுக்கான CORS middleware சேர்க்கப்பட்டுள்ளது. Production-ல் உங்கள் சொந்த domain மட்டும் அனுமதிக்க CORS அமைப்பை கட்டுப்படுத்துவது நல்லது.\n

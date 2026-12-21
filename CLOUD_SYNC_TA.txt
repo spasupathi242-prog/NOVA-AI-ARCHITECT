@@ -1,0 +1,23 @@
+NOVA AI ARCHITECT – CLOUD SYNC V7 (TEST STARTER)
+
+புதிய வசதிகள்:
+1. மொபைலில் சேமித்த Projects-ஐ backend SQLite database-க்கு upload செய்யலாம்.
+2. அதே Sync ID + token மூலம் மற்ற சாதனத்தில் restore செய்யலாம்.
+3. Backend /sync/status, PUT /sync/projects, GET /sync/projects/{owner_id} endpoints.
+
+அமைப்பது:
+1. backend/.env.example-ஐ .env என copy செய்யவும்.
+2. NOVA_SYNC_API_TOKEN-க்கு நீளமான random secret அமைக்கவும்.
+3. Backend-ஐ HTTPS-ல் deploy செய்யவும்; SQLite file persistent disk/volume-ல் இருக்க வேண்டும்.
+4. App-ல் HTTPS Backend URL, private Sync ID, token உள்ளிடவும்.
+5. Upload / Restore பொத்தான்களைப் பயன்படுத்தவும்.
+
+பாதுகாப்பு குறிப்பு:
+- இது private testing prototype; எல்லா பயனர்களுக்கும் ஒரே server token பயன்படுத்துகிறது.
+- Production-க்கு ஒவ்வொரு பயனருக்கும் தனித்த account login + JWT/OAuth தேவை.
+- Token-ஐ APK-க்குள் hard-code செய்ய வேண்டாம்; பொதுவாக பகிர வேண்டாம்.
+- இந்த starter-ல் token app-இல் உள்ளிடப்படுகிறது; Android secure storage integration இன்னும் இல்லை.
+- HTTPS கட்டாயம். SQLite persistence இல்லாத hosting-ல் server restart ஆனபின் backup இழக்கப்படலாம்.
+- இது உண்மையான cloud account system அல்ல.
+
+முக்கியம்: ZIP என்பது source project; compiled APK அல்ல. Video AI provider-ம் இன்னும் இணைக்கப்படவில்லை.

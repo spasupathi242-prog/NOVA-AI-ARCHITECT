@@ -1,0 +1,29 @@
+NOVA AI ARCHITECT - IMAGE + 3D STARTER
+
+Included:
+- One Android UI with four workspaces
+- Server-side image generation integration
+- New editable GLB concept-model endpoint
+- App buttons for image and GLB requests
+
+The GLB endpoint creates a simple parametric massing concept. It is editable in Blender,
+but it is NOT a full AI-designed architectural model. The app/backend must be run and
+deployed before these features work. ZIP is source code, not a compiled APK.
+
+Still to develop:
+- AI interpretation of prompt into detailed 3D geometry
+- Accurate room plans, doors, stairs, windows, furniture
+- Video generation
+- Real-time walkthrough
+- Cloud login, storage, production security and cost controls
+
+VIDEO MODULE UPDATE:
+- Added video job endpoint scaffold.
+- Added PREPARE BUILDING VIDEO button in Android app.
+- Actual video generation is NOT enabled until a real provider adapter is implemented.
+
+VIRTUAL WALKTHROUGH UPDATE:
+- Added Three.js WebGL walkthrough viewer to Android WebView UI.
+- Fetches GLB from backend /generate-3d-model.
+- Touch arrows and W/A/S/D movement plus drag-to-look controls.
+- Requires deployed HTTPS backend, internet for Three.js CDN, and WebGL-capable WebView.

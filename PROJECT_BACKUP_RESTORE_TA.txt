@@ -1,0 +1,15 @@
+NOVA AI ARCHITECT V6 - PROJECT BACKUP & RESTORE
+
+புதிய வசதிகள்:
+1. BACK UP ALL SAVED PROJECTS: இந்த சாதனத்தில் சேமித்துள்ள projects-ஐ ஒரு JSON backup file-ஆக export செய்யும்.
+2. IMPORT / RESTORE PROJECT: Export செய்த NOVA JSON அல்லது backup JSON உள்ளடக்கத்தை textarea-வில் paste செய்து restore செய்யலாம்.
+3. Restore செய்த projects, இந்த app-இன் local storage-ல் அதிகபட்சம் 30 entries வரை சேமிக்கப்படும்.
+4. Existing single-project JSON export-ஐயும் import செய்யலாம்.
+
+குறிப்பு:
+- Backup file-ஐ வேறு பாதுகாப்பான இடத்தில் வைத்துக்கொள்ளவும்.
+- இது cloud sync அல்ல; data இந்த Android app/WebView local storage-ல் இருக்கும்.
+- App data clear/uninstall செய்தால் local projects அழியலாம்; backup JSON வைத்திருப்பது அவசியம்.
+- This ZIP is Android source, not a compiled APK.
+- 3D walkthrough uses Three.js CDN and requires internet access; model geometry remains a basic conceptual model.
+- Actual video generation provider is not configured in this starter.
